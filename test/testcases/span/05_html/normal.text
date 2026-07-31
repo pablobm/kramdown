@@ -17,7 +17,7 @@ This is <sPAn>tag
 
 This is an empty <span></span> tag.
 
-This is _something<span test="do_it" /> strange_.
+This is _something<span test="do_it"> strange_.
 
 Auto-closing: <br>
 

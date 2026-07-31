@@ -107,7 +107,7 @@ module Kramdown
           figure_attr['id'] = image_attr.delete('id')
         end
 
-        body = "#{' ' * (indent + @indent)}<img#{html_attributes(image_attr)} />\n" \
+        body = "#{' ' * (indent + @indent)}<img#{html_attributes(image_attr)}>\n" \
           "#{' ' * (indent + @indent)}<figcaption>#{image_attr['alt']}</figcaption>\n"
         format_as_indented_block_html("figure", figure_attr, body, indent)
       end
@@ -164,7 +164,7 @@ module Kramdown
       end
 
       def convert_hr(el, indent)
-        "#{' ' * indent}<hr#{html_attributes(el.attr)} />\n"
+        "#{' ' * indent}<hr#{html_attributes(el.attr)}>\n"
       end
 
       ZERO_TO_ONETWENTYEIGHT = (0..128).to_a.freeze
@@ -213,7 +213,7 @@ module Kramdown
         res = inner(el, indent)
         if el.options[:category] == :span
           "<#{el.value}#{html_attributes(el.attr)}" + \
-            (res.empty? && HTML_ELEMENTS_WITHOUT_BODY.include?(el.value) ? " />" : ">#{res}</#{el.value}>")
+            (res.empty? && HTML_ELEMENTS_WITHOUT_BODY.include?(el.value) ? ">" : ">#{res}</#{el.value}>")
         else
           output = +''
           if @stack.last.type != :html_element || @stack.last.options[:content_model] != :raw
@@ -221,13 +221,13 @@ module Kramdown
           end
           output << "<#{el.value}#{html_attributes(el.attr)}"
           if el.options[:is_closed] && el.options[:content_model] == :raw
-            output << " />"
+            output << ">"
           elsif !res.empty? && el.options[:content_model] != :block
             output << ">#{res}</#{el.value}>"
           elsif !res.empty?
             output << ">\n#{res.chomp}\n" << ' ' * indent << "</#{el.value}>"
           elsif HTML_ELEMENTS_WITHOUT_BODY.include?(el.value)
-            output << " />"
+            output << ">"
           else
             output << "></#{el.value}>"
           end
@@ -277,7 +277,7 @@ module Kramdown
       end
 
       def convert_br(_el, _indent)
-        "<br />"
+        "<br>"
       end
 
       def convert_a(el, indent)
@@ -285,7 +285,7 @@ module Kramdown
       end
 
       def convert_img(el, _indent)
-        "<img#{html_attributes(el.attr)} />"
+        "<img#{html_attributes(el.attr)}>"
       end
 
       def convert_codespan(el, _indent)
